@@ -1,0 +1,861 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "my-my50-pass",
+  "cases": [
+    {
+      "id": "MY-RKL-01-DEFAULT-CITIZEN-DAILY-MY50-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-My50-RM50-Feeder-RM1"
+      ],
+      "input": {
+        "citizenship": "citizen",
+        "singleFare": "3.00",
+        "feederBus": "yes",
+        "weekdayDays": "5",
+        "weekendDays": "0",
+        "extraTrips30d": "2"
+      },
+      "expected": {
+        "monthlyPassFareSen": "5000",
+        "day1PassFareSen": "1000",
+        "day3PassFareSen": "2500",
+        "feederAddonSen": "100",
+        "effectiveSingleFareSen": "400",
+        "weeklyCommuteDays": "5",
+        "commuteTrips30d": "43",
+        "totalTrips30d": "45",
+        "dayPassCount30d": "22",
+        "singleTotal30dSen": "18000",
+        "monthlyPassTotal30dSen": "5000",
+        "dayPassTotal30dSen": "22800",
+        "cheapestOptionCode": "1",
+        "bestCost30dSen": "5000",
+        "secondBestCost30dSen": "18000",
+        "savingsVsNextBest30dSen": "13000",
+        "savingsVsSingle30dSen": "13000",
+        "annualizedBestCostSen": "60000",
+        "annualizedSavingsVsSingleSen": "156000",
+        "breakEvenSingleVsMonthlyTrips": "13",
+        "effectiveCostPerTripSen": "111",
+        "citizenSubsidyVsBulananSen": "10000"
+      },
+      "derivation": [
+        "Citizen daily commute: RM3.00 cashless rail + RM1.00 MRT feeder bus = RM4.00/trip.",
+        "Single-step 30-day rounding: round_half_up(10 × 30 / 7) + 2 = 43 + 2 = 45 trips.",
+        "Single RM180.00 vs My50 RM50.00 vs 22×Rapid Kota 1-Day + 2 extra = RM228.00 -> My50 wins by RM130.00/30d."
+      ]
+    },
+    {
+      "id": "MY-RKL-02-CITIZEN-OCCASIONAL-SINGLE-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-Citizen-Occasional-Single"
+      ],
+      "input": {
+        "citizenship": "citizen",
+        "singleFare": "1.80",
+        "feederBus": "no",
+        "weekdayDays": "2",
+        "weekendDays": "0",
+        "extraTrips30d": "2"
+      },
+      "expected": {
+        "effectiveSingleFareSen": "180",
+        "weeklyCommuteDays": "2",
+        "commuteTrips30d": "17",
+        "totalTrips30d": "19",
+        "dayPassCount30d": "9",
+        "singleTotal30dSen": "3420",
+        "monthlyPassTotal30dSen": "5000",
+        "dayPassTotal30dSen": "9360",
+        "cheapestOptionCode": "0",
+        "bestCost30dSen": "3420",
+        "secondBestCost30dSen": "5000",
+        "savingsVsNextBest30dSen": "1580",
+        "savingsVsSingle30dSen": "0",
+        "annualizedBestCostSen": "41040",
+        "breakEvenSingleVsMonthlyTrips": "28",
+        "effectiveCostPerTripSen": "180"
+      },
+      "derivation": [
+        "2 wd/wk -> round_half_up(4 × 30 / 7) + 2 = 17 + 2 = 19 trips.",
+        "Single 19 × RM1.80 = RM34.20 beats My50 (RM50.00) by RM15.80."
+      ]
+    },
+    {
+      "id": "MY-RKL-03-NONCITIZEN-HYBRID-SINGLE-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-NonCitizen-RapidBulanan-RM150"
+      ],
+      "input": {
+        "citizenship": "nonCitizen",
+        "singleFare": "3.00",
+        "feederBus": "yes",
+        "weekdayDays": "3",
+        "weekendDays": "0",
+        "extraTrips30d": "2"
+      },
+      "expected": {
+        "monthlyPassFareSen": "15000",
+        "day1PassFareSen": "2500",
+        "day3PassFareSen": "5500",
+        "effectiveSingleFareSen": "400",
+        "commuteTrips30d": "26",
+        "totalTrips30d": "28",
+        "dayPassCount30d": "13",
+        "singleTotal30dSen": "11200",
+        "monthlyPassTotal30dSen": "15000",
+        "dayPassTotal30dSen": "33300",
+        "cheapestOptionCode": "0",
+        "bestCost30dSen": "11200",
+        "secondBestCost30dSen": "15000",
+        "savingsVsNextBest30dSen": "3800",
+        "savingsVsSingle30dSen": "0",
+        "annualizedBestCostSen": "134400",
+        "breakEvenSingleVsMonthlyTrips": "38",
+        "effectiveCostPerTripSen": "400",
+        "citizenSubsidyVsBulananSen": "0"
+      },
+      "derivation": [
+        "Non-citizen 3 wd/wk -> round_half_up(6 × 30 / 7) + 2 = 26 + 2 = 28 trips.",
+        "Single 28 × RM4.00 = RM112.00 beats Rapid Bulanan (RM150.00) by RM38.00."
+      ]
+    },
+    {
+      "id": "MY-RKL-04-NONCITIZEN-DAILY-BULANAN-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-NonCitizen-RapidBulanan-Wins"
+      ],
+      "input": {
+        "citizenship": "nonCitizen",
+        "singleFare": "4.50",
+        "feederBus": "yes",
+        "weekdayDays": "5",
+        "weekendDays": "0",
+        "extraTrips30d": "2"
+      },
+      "expected": {
+        "effectiveSingleFareSen": "550",
+        "commuteTrips30d": "43",
+        "totalTrips30d": "45",
+        "dayPassCount30d": "22",
+        "singleTotal30dSen": "24750",
+        "monthlyPassTotal30dSen": "15000",
+        "dayPassTotal30dSen": "56100",
+        "cheapestOptionCode": "1",
+        "bestCost30dSen": "15000",
+        "secondBestCost30dSen": "24750",
+        "savingsVsNextBest30dSen": "9750",
+        "savingsVsSingle30dSen": "9750",
+        "annualizedBestCostSen": "180000",
+        "annualizedSavingsVsSingleSen": "117000",
+        "breakEvenSingleVsMonthlyTrips": "28",
+        "effectiveCostPerTripSen": "333"
+      },
+      "derivation": [
+        "Non-citizen daily RM4.50 + RM1.00 feeder = RM5.50/trip × 45 trips = RM247.50.",
+        "Rapid Bulanan (RM150.00) beats Single by RM97.50/30d (RM1,170.00/12 cycles)."
+      ]
+    },
+    {
+      "id": "MY-RKL-05-CITIZEN-EXACT-TIE-AT-25-TRIPS-RM2",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-My50-Exact-Tie-25"
+      ],
+      "input": {
+        "citizenship": "citizen",
+        "singleFare": "2.00",
+        "feederBus": "no",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTrips30d": "25"
+      },
+      "expected": {
+        "totalTrips30d": "25",
+        "singleTotal30dSen": "5000",
+        "monthlyPassTotal30dSen": "5000",
+        "dayPassTotal30dSen": "5000",
+        "cheapestOptionCode": "0",
+        "bestCost30dSen": "5000",
+        "secondBestCost30dSen": "5000",
+        "savingsVsNextBest30dSen": "0",
+        "breakEvenSingleVsMonthlyTrips": "25"
+      },
+      "derivation": [
+        "25 × RM2.00 = RM50.00 exact tie with My50 (RM50.00) -> Single (0) wins tie-break."
+      ]
+    },
+    {
+      "id": "MY-RKL-06-CITIZEN-ABOVE-CLIFF-26-TRIPS-RM2-MY50-WINS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-My50-Above-Tie-26"
+      ],
+      "input": {
+        "citizenship": "citizen",
+        "singleFare": "2.00",
+        "feederBus": "no",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTrips30d": "26"
+      },
+      "expected": {
+        "totalTrips30d": "26",
+        "singleTotal30dSen": "5200",
+        "monthlyPassTotal30dSen": "5000",
+        "cheapestOptionCode": "1",
+        "bestCost30dSen": "5000",
+        "secondBestCost30dSen": "5200",
+        "savingsVsNextBest30dSen": "200"
+      },
+      "derivation": [
+        "26 × RM2.00 = RM52.00 > My50 RM50.00 -> My50 wins by RM2.00."
+      ]
+    },
+    {
+      "id": "MY-RKL-07-CITIZEN-BELOW-CLIFF-16-TRIPS-RM3-SINGLE-WINS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-My50-Cliff-16"
+      ],
+      "input": {
+        "citizenship": "citizen",
+        "singleFare": "3.00",
+        "feederBus": "no",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTrips30d": "16"
+      },
+      "expected": {
+        "totalTrips30d": "16",
+        "singleTotal30dSen": "4800",
+        "monthlyPassTotal30dSen": "5000",
+        "cheapestOptionCode": "0",
+        "bestCost30dSen": "4800",
+        "secondBestCost30dSen": "5000",
+        "savingsVsNextBest30dSen": "200",
+        "annualizedSavingsVsNextBestSen": "2400",
+        "breakEvenSingleVsMonthlyTrips": "17"
+      },
+      "derivation": [
+        "16 × RM3.00 = RM48.00 < My50 RM50.00 -> Single wins by RM2.00 vs My50 (0 commute days excludes 1-day pass option)."
+      ]
+    },
+    {
+      "id": "MY-RKL-08-CITIZEN-AT-CLIFF-17-TRIPS-RM3-MY50-WINS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-My50-Cliff-17"
+      ],
+      "input": {
+        "citizenship": "citizen",
+        "singleFare": "3.00",
+        "feederBus": "no",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTrips30d": "17"
+      },
+      "expected": {
+        "totalTrips30d": "17",
+        "singleTotal30dSen": "5100",
+        "monthlyPassTotal30dSen": "5000",
+        "cheapestOptionCode": "1",
+        "bestCost30dSen": "5000",
+        "secondBestCost30dSen": "5100",
+        "savingsVsNextBest30dSen": "100"
+      },
+      "derivation": [
+        "17 × RM3.00 = RM51.00 > My50 RM50.00 -> My50 wins by RM1.00."
+      ]
+    },
+    {
+      "id": "MY-RKL-09-NONCITIZEN-EXACT-TIE-AT-30-TRIPS-RM5",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-RapidBulanan-Tie-30"
+      ],
+      "input": {
+        "citizenship": "nonCitizen",
+        "singleFare": "5.00",
+        "feederBus": "no",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTrips30d": "30"
+      },
+      "expected": {
+        "totalTrips30d": "30",
+        "singleTotal30dSen": "15000",
+        "monthlyPassTotal30dSen": "15000",
+        "cheapestOptionCode": "0",
+        "bestCost30dSen": "15000",
+        "savingsVsNextBest30dSen": "0",
+        "breakEvenSingleVsMonthlyTrips": "30"
+      },
+      "derivation": [
+        "30 × RM5.00 = RM150.00 exact tie with Rapid Bulanan (RM150.00) -> Single wins tie-break."
+      ]
+    },
+    {
+      "id": "MY-RKL-10-NONCITIZEN-ABOVE-CLIFF-31-TRIPS-RM5-BULANAN-WINS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-RapidBulanan-Above-Tie-31"
+      ],
+      "input": {
+        "citizenship": "nonCitizen",
+        "singleFare": "5.00",
+        "feederBus": "no",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTrips30d": "31"
+      },
+      "expected": {
+        "totalTrips30d": "31",
+        "singleTotal30dSen": "15500",
+        "monthlyPassTotal30dSen": "15000",
+        "cheapestOptionCode": "1",
+        "bestCost30dSen": "15000",
+        "secondBestCost30dSen": "15500",
+        "savingsVsNextBest30dSen": "500"
+      },
+      "derivation": [
+        "31 × RM5.00 = RM155.00 > Rapid Bulanan RM150.00 -> Rapid Bulanan wins by RM5.00."
+      ]
+    },
+    {
+      "id": "MY-RKL-11-NONCITIZEN-LONG-1DAY-KEMBARA-WINS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-RapidKembara-1Day-RM25"
+      ],
+      "input": {
+        "citizenship": "nonCitizen",
+        "singleFare": "15.00",
+        "feederBus": "no",
+        "weekdayDays": "1",
+        "weekendDays": "0",
+        "extraTrips30d": "0"
+      },
+      "expected": {
+        "commuteTrips30d": "9",
+        "totalTrips30d": "9",
+        "dayPassCount30d": "5",
+        "singleTotal30dSen": "13500",
+        "monthlyPassTotal30dSen": "15000",
+        "dayPassTotal30dSen": "12500",
+        "cheapestOptionCode": "2",
+        "bestCost30dSen": "12500",
+        "secondBestCost30dSen": "13500",
+        "savingsVsNextBest30dSen": "1000",
+        "savingsVsSingle30dSen": "1000"
+      },
+      "derivation": [
+        "1 wd/wk -> 9 commute trips -> 5 × Rapid Kembara 1-Day (RM125.00) beats Single (RM135.00) and Rapid Bulanan (RM150.00)."
+      ]
+    },
+    {
+      "id": "MY-RKL-12-ZERO-TRIPS-BOUNDARY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-Zero-Trips-Guard"
+      ],
+      "input": {
+        "citizenship": "citizen",
+        "singleFare": "3.00",
+        "feederBus": "no",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTrips30d": "0"
+      },
+      "expected": {
+        "weeklyCommuteDays": "0",
+        "commuteTrips30d": "0",
+        "totalTrips30d": "0",
+        "dayPassCount30d": "0",
+        "singleTotal30dSen": "0",
+        "monthlyPassTotal30dSen": "5000",
+        "dayPassTotal30dSen": "0",
+        "cheapestOptionCode": "0",
+        "bestCost30dSen": "0",
+        "secondBestCost30dSen": "5000",
+        "effectiveCostPerTripSen": "0",
+        "savingsVsNextBest30dSen": "5000"
+      },
+      "derivation": [
+        "Zero trips produces RM0.00 single cost vs My50 RM50.00 (day pass N/A at 0 commute days) and RM0.00/trip without division-by-zero."
+      ]
+    },
+    {
+      "id": "MY-RKL-13-MIN-FARE-BOUNDARY-RM0.50",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-Min-Fare-RM0.50"
+      ],
+      "input": {
+        "citizenship": "citizen",
+        "singleFare": "0.50",
+        "feederBus": "no",
+        "weekdayDays": "5",
+        "weekendDays": "2",
+        "extraTrips30d": "0"
+      },
+      "expected": {
+        "weeklyCommuteDays": "7",
+        "commuteTrips30d": "60",
+        "totalTrips30d": "60",
+        "singleTotal30dSen": "3000",
+        "monthlyPassTotal30dSen": "5000",
+        "cheapestOptionCode": "0",
+        "bestCost30dSen": "3000",
+        "secondBestCost30dSen": "5000",
+        "savingsVsNextBest30dSen": "2000",
+        "breakEvenSingleVsMonthlyTrips": "100"
+      },
+      "derivation": [
+        "7 days/wk -> round_half_up(14 × 30 / 7) = 60 trips × RM0.50 = RM30.00 < My50 RM50.00."
+      ]
+    },
+    {
+      "id": "MY-RKL-14-MAX-BOUNDARY-7DAYS-40EXTRA-RM20",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-Max-Boundary"
+      ],
+      "input": {
+        "citizenship": "nonCitizen",
+        "singleFare": "20.00",
+        "feederBus": "yes",
+        "weekdayDays": "5",
+        "weekendDays": "2",
+        "extraTrips30d": "40"
+      },
+      "expected": {
+        "effectiveSingleFareSen": "2100",
+        "weeklyCommuteDays": "7",
+        "commuteTrips30d": "60",
+        "totalTrips30d": "100",
+        "dayPassCount30d": "30",
+        "singleTotal30dSen": "210000",
+        "monthlyPassTotal30dSen": "15000",
+        "dayPassTotal30dSen": "159000",
+        "cheapestOptionCode": "1",
+        "bestCost30dSen": "15000",
+        "secondBestCost30dSen": "159000",
+        "savingsVsNextBest30dSen": "144000",
+        "savingsVsSingle30dSen": "195000",
+        "effectiveCostPerTripSen": "150"
+      },
+      "derivation": [
+        "Max inputs: 100 trips × RM21.00 = RM2,100.00 single vs RM150.00 Rapid Bulanan (RM1.50/trip)."
+      ]
+    },
+    {
+      "id": "MY-RKL-15-CITIZEN-WEEKEND-ONLY-FEEDER-SINGLE-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-Weekend-Feeder"
+      ],
+      "input": {
+        "citizenship": "citizen",
+        "singleFare": "1.60",
+        "feederBus": "yes",
+        "weekdayDays": "0",
+        "weekendDays": "2",
+        "extraTrips30d": "0"
+      },
+      "expected": {
+        "effectiveSingleFareSen": "260",
+        "weeklyCommuteDays": "2",
+        "commuteTrips30d": "17",
+        "totalTrips30d": "17",
+        "singleTotal30dSen": "4420",
+        "monthlyPassTotal30dSen": "5000",
+        "cheapestOptionCode": "0",
+        "bestCost30dSen": "4420",
+        "secondBestCost30dSen": "5000",
+        "savingsVsNextBest30dSen": "580",
+        "breakEvenSingleVsMonthlyTrips": "20"
+      },
+      "derivation": [
+        "Weekend-only citizen: 17 trips × RM2.60 = RM44.20 beats My50 (RM50.00) by RM5.80."
+      ]
+    },
+    {
+      "id": "MY-RKL-16-NONCITIZEN-DAILY-NO-FEEDER-RM3.50-BULANAN-WINS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "my-rapidkl-2026",
+      "sourceRefs": [
+        "RapidKL-2026-01-01-NonCitizen-50Sen-Margin"
+      ],
+      "input": {
+        "citizenship": "nonCitizen",
+        "singleFare": "3.50",
+        "feederBus": "no",
+        "weekdayDays": "5",
+        "weekendDays": "0",
+        "extraTrips30d": "0"
+      },
+      "expected": {
+        "effectiveSingleFareSen": "350",
+        "commuteTrips30d": "43",
+        "totalTrips30d": "43",
+        "singleTotal30dSen": "15050",
+        "monthlyPassTotal30dSen": "15000",
+        "cheapestOptionCode": "1",
+        "bestCost30dSen": "15000",
+        "secondBestCost30dSen": "15050",
+        "savingsVsNextBest30dSen": "50",
+        "breakEvenSingleVsMonthlyTrips": "43"
+      },
+      "derivation": [
+        "43 trips × RM3.50 = RM150.50 vs Rapid Bulanan RM150.00 -> Rapid Bulanan wins by exactly RM0.50 (50 sen)."
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "MY-RKL-AMOUNT-001: Exact MYR sen parser (RM0.00..RM10,000.00) accepting dot decimals and rejecting grouping commas, sub-sen precision, and negatives",
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "1000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,000.00",
+        null
+      ],
+      "extra": [
+        [
+          "0",
+          0
+        ],
+        [
+          "1.60",
+          160
+        ],
+        [
+          "3.00",
+          300
+        ],
+        [
+          "50.00",
+          5000
+        ],
+        [
+          "150.00",
+          15000
+        ],
+        [
+          "3.005",
+          null
+        ],
+        [
+          "-1",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "singleFareField": {
+        "basis": "MY-RKL-FIELD-FARE-001: singleFare accepts MYR RM0.50..RM20.00 and retracts effectiveSingleFareSen on empty, <0.50, >20.00, 3 decimals, or negative",
+        "field": "singleFare",
+        "outputId": "effectiveSingleFareSen",
+        "valid": [
+          "3.00",
+          400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0.49",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "3.005",
+            null
+          ],
+          [
+            "20.01",
+            null
+          ],
+          [
+            "0.50",
+            150
+          ],
+          [
+            "20.00",
+            2100
+          ]
+        ]
+      },
+      "weekdayDaysField": {
+        "basis": "MY-RKL-FIELD-WEEKDAYS-001: weekdayDays accepts whole integers 0..5 and retracts weeklyCommuteDays on invalid/out-of-range values",
+        "field": "weekdayDays",
+        "outputId": "weeklyCommuteDays",
+        "valid": [
+          "5",
+          5
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "2.5",
+            null
+          ],
+          [
+            "6",
+            null
+          ],
+          [
+            "0",
+            0
+          ],
+          [
+            "5",
+            5
+          ]
+        ]
+      },
+      "weekendDaysField": {
+        "basis": "MY-RKL-FIELD-WEEKEND-001: weekendDays accepts whole integers 0..2 (keeping weekday+weekend <= 7) and retracts on invalid values",
+        "field": "weekendDays",
+        "outputId": "weeklyCommuteDays",
+        "valid": [
+          "1",
+          6
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "1.5",
+            null
+          ],
+          [
+            "3",
+            null
+          ],
+          [
+            "0",
+            5
+          ],
+          [
+            "2",
+            7
+          ]
+        ]
+      },
+      "extraTripsField": {
+        "basis": "MY-RKL-FIELD-EXTRA-001: extraTrips30d accepts whole integers 0..40 and retracts totalTrips30d on invalid values",
+        "field": "extraTrips30d",
+        "outputId": "totalTrips30d",
+        "valid": [
+          "2",
+          45
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "2.5",
+            null
+          ],
+          [
+            "41",
+            null
+          ],
+          [
+            "0",
+            43
+          ],
+          [
+            "40",
+            83
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "citizenMy50BreakEvenCliff": {
+        "basis": "MY-RKL-BOUNDARY-MY50-17: Citizen RM3.00 no-feeder flips from Single (16 trips = RM48.00) to My50 (17 trips = RM50.00)",
+        "field": "extraTrips30d",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "citizenship": "citizen",
+            "singleFare": "3.00",
+            "feederBus": "no",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTrips30d": "16"
+          },
+          0
+        ],
+        "at": [
+          {
+            "citizenship": "citizen",
+            "singleFare": "3.00",
+            "feederBus": "no",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTrips30d": "17"
+          },
+          1
+        ],
+        "after": [
+          {
+            "citizenship": "citizen",
+            "singleFare": "3.00",
+            "feederBus": "no",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTrips30d": "18"
+          },
+          1
+        ]
+      },
+      "citizenMy50ExactTieCliff": {
+        "basis": "MY-RKL-BOUNDARY-MY50-TIE-25: Citizen RM2.00 no-feeder ties at 25 trips (RM50.00 -> Single wins tie-break) and flips to My50 at 26 trips",
+        "field": "extraTrips30d",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "citizenship": "citizen",
+            "singleFare": "2.00",
+            "feederBus": "no",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTrips30d": "24"
+          },
+          0
+        ],
+        "at": [
+          {
+            "citizenship": "citizen",
+            "singleFare": "2.00",
+            "feederBus": "no",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTrips30d": "25"
+          },
+          0
+        ],
+        "after": [
+          {
+            "citizenship": "citizen",
+            "singleFare": "2.00",
+            "feederBus": "no",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTrips30d": "26"
+          },
+          1
+        ]
+      },
+      "nonCitizenBulananBreakEvenCliff": {
+        "basis": "MY-RKL-BOUNDARY-BULANAN-31: Non-citizen RM5.00 no-feeder ties at 30 trips (RM150.00 -> Single wins) and flips to Rapid Bulanan at 31 trips",
+        "field": "extraTrips30d",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "citizenship": "nonCitizen",
+            "singleFare": "5.00",
+            "feederBus": "no",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTrips30d": "29"
+          },
+          0
+        ],
+        "at": [
+          {
+            "citizenship": "nonCitizen",
+            "singleFare": "5.00",
+            "feederBus": "no",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTrips30d": "30"
+          },
+          0
+        ],
+        "after": [
+          {
+            "citizenship": "nonCitizen",
+            "singleFare": "5.00",
+            "feederBus": "no",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTrips30d": "31"
+          },
+          1
+        ]
+      }
+    }
+  }
+}

@@ -1,12 +1,12 @@
 {
-  "name": "my-my50-pass",
-  "short_name": "my-my50-pass",
-  "lang": "en",
+  "name": "Kalkulator Pas My50",
+  "short_name": "Pas My50",
+  "lang": "ms",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
   "icons": [
     {
       "src": "./icons/app-192.png",
