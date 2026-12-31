@@ -144,7 +144,7 @@ const messages = {
     pastUnavailable: 'Sejarah versi tidak tersedia buat masa ini.',
     installApple: 'Dalam Safari, ketik Kongsi kemudian Tambah ke Skrin Utama.',
     installAndroid: 'Dalam Chrome, ketik menu ⋮ kemudian Pasang aplikasi atau Tambah ke skrin utama.',
-    author: 'Dicipta oleh TaiOne. 100% tempatan tanpa penjejakan input peribadi.',
+    author: "TaiOne berbunyi seperti Taiwan. Jika alat kecil ini memudahkan hari anda, saya harap ia mendekatkan Taiwan di hati anda.",
     moreApps: 'Lagi aplikasi oleh TaiOne ↗',
     feedback: 'Lapor ralat / cadangan / maklum balas'
   },
@@ -293,7 +293,7 @@ const messages = {
     pastUnavailable: 'Version history is currently unavailable.',
     installApple: 'In Safari, tap Share then Add to Home Screen.',
     installAndroid: 'In Chrome, tap the ⋮ menu then Install app or Add to Home screen.',
-    author: 'Built by TaiOne. 100% local with zero personal input tracking.',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
     moreApps: 'More apps by TaiOne ↗',
     feedback: 'Report a bug / suggestion / feedback'
   }
