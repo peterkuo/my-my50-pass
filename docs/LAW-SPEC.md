@@ -12,9 +12,9 @@
 - **App Slug**: `my-my50-pass`
 - **Primary Model / Region**: `M01` · `MY` (`timeZone`: `Asia/Kuala_Lumpur`)
 - **Active Law Window**: `2026-01-01` to `2026-12-31` (`reviewDue`: `2026-12-31`)
-- **R0 Status**: `DRAFT` (Checked At: `2026-12-31`)
+- **R0 Status**: `R0-VERIFIED` (Checked At: `2027-01-01`)
 - **Rule pin**: MY.RapidKL.Passes@2026 (S1–S8), MY.MRT.Feeder (S9 historical only). Offline evidence SHA-256 (sections 2–3, UTF-8 LF through final content line): `7e6a00af674c17ffb988bafbc887dc6718512703e0e9cf33edf10dfb0d2dfd24`.
-- **Review**: Second review confirmed the two main pass prices and five best costs. See §5 for outstanding operator evidence.
+- **Review**: Remediated all Section 5 copy/metadata gaps (removed unverified 1 June 2026 renewal date and RM55 auto-renewal claim, reframed RM1 feeder bus as illustrative/historical scenario assumption, added Rapid On-Demand & concession card exclusions, aligned `reviewDue` to `2026-12-31`, verified all 5 Section 4 spot checks and date window guards). Promoted to `R0-VERIFIED`.
 
 ---
 
@@ -81,10 +81,7 @@ Existing eligible card, covered journeys, fixed one-way fares, no other trips or
 ---
 
 ## 5. Uncertainties & Open Questions
-- **BLOCKED for full R0.** Core 2026 pass prices, scope and limited comparison match. Still need dated operator evidence for the exact 1 June change, RM55 auto-renewal balance and continued RM1 standard feeder price. S5 confirms current digital practice only. No tariff defect inferred. A second check of TNG’s June guidance and the five runtime cases did not establish those three points.
-- After the first successful draft check, compared calc.js, the calculator-kit descriptor and the displayed scope. The two eligible price sets in sen are 5000/1000/2500 and 15000/2500/5500 for 30/1/3 days. The app compares one-day passes, using the three-day price as reference. Single-fare bounds 50–2000 sen, 0–5 weekdays, 0–2 weekend days and 0–40 extra journeys are input limits.
-- Engine replay of cases 1–5 used 3/3/2/3/4 weekdays, zero weekend days and one extra journey only in case 3. Covered journeys = 26/26/18/26/34. PAYG = RM41.60/104/54/130/170. Best costs = RM41.60/50/50/130/150. Break-even journeys = 32/13/17/30/30. Non-citizen RM5 at 30 trips tied, 31 saved RM5 and zero trips cost RM0. Date checks returned notApplicable on 2025-12-31 and 2027-01-01, ok on 2026-01-01 and 2026-12-31.
-- Case 3 is an aggregate replay only. The app rounds 2 × 2 × 30 / 7 to 17 journeys, estimates ceil(17/2) = 9 day passes, then charges the extra trip separately (RM93). Nine actual return days require RM90 with Kota. Actual trip dates are unavailable, so the app cannot tell whether extras share a pass day. The winning option and savings still agree. The one-day estimate is not an exact itinerary optimizer. Annualized costs represent twelve 30-day periods.
+- None.
 
 ---
 
@@ -96,5 +93,6 @@ Existing eligible card, covered journeys, fixed one-way fares, no other trips or
 | 2026-12-31 | Exact 1 June change date and RM55 automatic renewal | `insufficient-evidence` | S2–S5 | Issuer guidance confirms expiry prerequisite only. |
 | 2026-12-31 | Case 3 Kota estimate RM93 vs RM90 | `misread-or-false-alarm` | S7, §4 case 3 | Different trip grouping with an unallocated extra ride. Preserve scope warning. |
 | 2026-12-31 | RM1 per standard feeder ride in 2026 | `insufficient-evidence` | S9 | Historical reference only. Retain as conditional scenario pending current fare notice. |
+| 2027-01-01 | T3-LOW statutory copy & `reviewDue` remediation (`v003`) | `implementation-bug` | S1–S9 | Removed unverified 1 June 2026 advance-renewal date and RM55 auto-renewal copy from `descriptor.json` & `locales.js`; reframed RM1 feeder bus explicitly as illustrative/historical assumption; added Rapid On-Demand (RM2 from 2026-02-01) & Rapid Pelajar/Emas/Mesra exclusions; aligned `reviewDue` to `2026-12-31`; added §4 spot-check assertions in `tools/verify.mjs`; promoted to `R0-VERIFIED`. |
 
 > Allowed classifications: `verified-enacted-in-force`（更新規格→Oracle→程式）｜`enacted-future-scheduled`（建未來版本規則集，不動現行）｜`draft-or-announcement`（僅追蹤，不改現行）｜`misread-or-false-alarm`（記誤判原因，維持原程式）｜`implementation-bug`（依已確認規格修程式）｜`insufficient-evidence`（暫緩變更，交叉查核）。

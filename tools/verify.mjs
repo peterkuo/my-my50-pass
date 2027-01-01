@@ -114,6 +114,48 @@ test('Malaysia Rapid KL 2026 statutory tariff calculations & 4 scenario presets'
   assert.equal(edge.singleTotal30dSen, 15050);
   assert.equal(edge.cheapestOptionCode, 1);
   assert.equal(edge.savingsVsNextBest30dSen, 50);
+
+  // 9. LAW-SPEC Section 4 Ground-Truth Spot Checks (Cases 1–5) + active window guard
+  const c1 = computeMy50Pass({ citizenship: 'citizen', singleFare: '1.60', feederBus: 'no', weekdayDays: '3', weekendDays: '0', extraTrips30d: '0' });
+  assert.equal(c1.totalTrips30d, 26);
+  assert.equal(c1.bestCost30dSen, 4160);
+  assert.equal(c1.cheapestOptionCode, 0);
+  assert.equal(c1.breakEvenSingleVsMonthlyTrips, 32);
+
+  const c2 = computeMy50Pass({ citizenship: 'citizen', singleFare: '3.00', feederBus: 'yes', weekdayDays: '3', weekendDays: '0', extraTrips30d: '0' });
+  assert.equal(c2.totalTrips30d, 26);
+  assert.equal(c2.singleTotal30dSen, 10400);
+  assert.equal(c2.bestCost30dSen, 5000);
+  assert.equal(c2.savingsVsSingle30dSen, 5400);
+  assert.equal(c2.breakEvenSingleVsMonthlyTrips, 13);
+
+  const c3 = computeMy50Pass({ citizenship: 'citizen', singleFare: '3.00', feederBus: 'no', weekdayDays: '2', weekendDays: '0', extraTrips30d: '1' });
+  assert.equal(c3.totalTrips30d, 18);
+  assert.equal(c3.singleTotal30dSen, 5400);
+  assert.equal(c3.bestCost30dSen, 5000);
+  assert.equal(c3.savingsVsSingle30dSen, 400);
+  assert.equal(c3.breakEvenSingleVsMonthlyTrips, 17);
+
+  const c4 = computeMy50Pass({ citizenship: 'nonCitizen', singleFare: '5.00', feederBus: 'no', weekdayDays: '3', weekendDays: '0', extraTrips30d: '0' });
+  assert.equal(c4.totalTrips30d, 26);
+  assert.equal(c4.bestCost30dSen, 13000);
+  assert.equal(c4.cheapestOptionCode, 0);
+  assert.equal(c4.savingsVsNextBest30dSen, 2000);
+  assert.equal(c4.breakEvenSingleVsMonthlyTrips, 30);
+
+  const c5 = computeMy50Pass({ citizenship: 'nonCitizen', singleFare: '5.00', feederBus: 'no', weekdayDays: '4', weekendDays: '0', extraTrips30d: '0' });
+  assert.equal(c5.totalTrips30d, 34);
+  assert.equal(c5.singleTotal30dSen, 17000);
+  assert.equal(c5.bestCost30dSen, 15000);
+  assert.equal(c5.cheapestOptionCode, 1);
+  assert.equal(c5.savingsVsNextBest30dSen, 2000);
+  assert.equal(c5.breakEvenSingleVsMonthlyTrips, 30);
+
+  // Active law window boundary checks (2026-01-01 to 2026-12-31)
+  assert.equal(computeMy50Pass({ citizenship: 'citizen', singleFare: '3.00', evaluationDate: '2025-12-31' }).status, 'notApplicable');
+  assert.equal(computeMy50Pass({ citizenship: 'citizen', singleFare: '3.00', evaluationDate: '2026-01-01' }).ok, true);
+  assert.equal(computeMy50Pass({ citizenship: 'citizen', singleFare: '3.00', evaluationDate: '2026-12-31' }).ok, true);
+  assert.equal(computeMy50Pass({ citizenship: 'citizen', singleFare: '3.00', evaluationDate: '2027-01-01' }).status, 'notApplicable');
 });
 
 test('strict MYR sen & whole-integer parsers + sign-after-rounding fmtMyr', () => {
@@ -140,11 +182,11 @@ test('LAW_META statutory metadata and reviewDue boundary in Asia/Kuala_Lumpur', 
   assert.equal(LAW_META.taxYear, 2026);
   assert.equal(LAW_META.effectiveFrom, '2026-01-01');
   assert.equal(LAW_META.effectiveTo, '2026-12-31');
-  assert.equal(LAW_META.reviewDue, '2027-01-01');
+  assert.equal(LAW_META.reviewDue, '2026-12-31');
   assert.equal(LAW_META.timeZone, 'Asia/Kuala_Lumpur');
   assert.equal(LAW_META.officialUrl, 'https://myrapid.com.my/bus-train/rapid-kl/');
 
-  const dueDayKl = new Date('2027-01-01T00:00:00+08:00');
+  const dueDayKl = new Date('2026-12-31T00:00:00+08:00');
   assert.equal(isLawReviewDue(new Date(+dueDayKl - 1)), false);
   assert.equal(isLawReviewDue(dueDayKl), true);
   assert.equal(isLawReviewDue(new Date(+dueDayKl + 86400000)), true);
